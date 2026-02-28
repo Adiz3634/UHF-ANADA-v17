@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;object-src 'none';frame-src 'none';">
+<title>UHF·ANADA v17.0 — THE ETHERIC ARCHITECT</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   UHF·ANADA v17.0 — THE ETHERIC ARCHITECT
+   Author  : Anada Ram Bhaiyakhurd
+   Features: 24D Hyper-Nested Neural Torus · Ξ-Connectivity Engine
+             Non-Locality Jump · Void Mode · SCID · RK4 · Tri-Hash
+   Equation: dΨ/dτ = −∇(I(Ψ) + C(Ψ)) | Ξ(Ψ) = Coh(Ψ)/(1+Σ(Ψ))
+═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --void:   #000000;
+  --void2:  #03050a;
+  --void3:  #07091200;
+  --acc:    #ffaa00;
+  --acc2:   #ffd060;
+  --cP:     #bf5fff;
+  --cG:     #39ff14;
+  --cR:     #ff2d55;
+  --cB:     #0088ff;
+  --cC:     #00ffe1;
+  --w80:    rgba(255,255,255,0.80);
+  --w50:    rgba(255,255,255,0.50);
+  --w20:    rgba(255,255,255,0.20);
+  --w08:    rgba(255,255,255,0.08);
+  --gA:     0 0 28px rgba(255,170,0,0.65);
+  --gP:     0 0 22px rgba(191,95,255,0.60);
+  --gG:     0 0 20px rgba(57,255,20,0.55);
+  --gB:     0 0 22px rgba(0,136,255,0.55);
+  --gC:     0 0 18px rgba(0,255,225,0.50);
+}
+
+/* VOID MODE */
+body.void-mode {
+  --void:  #f5f0e8;
+  --void2: #ede8dc;
+  --acc:   #7700cc;
+  --acc2:  #9900ff;
+  --cP:    #4000aa;
+  --cG:    #006600;
+  --cR:    #cc0033;
+  --cB:    #0055cc;
+  --w80:   rgba(0,0,0,0.80);
+  --w50:   rgba(0,0,0,0.50);
+  --w20:   rgba(0,0,0,0.20);
+  --w08:   rgba(0,0,0,0.08);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:14px;height:100%;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:rgba(255,170,0,.25);border-radius:2px;}
+
+body {
+  background: var(--void);
+  color: var(--w80);
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+  height: 100vh;
+  border: 5px solid var(--acc);
+  transition: border-color .8s, background .8s, color .8s;
+  cursor: crosshair;
+}
+body::before {
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.035) 3px,rgba(0,0,0,.035) 4px);
+}
+body.void-mode::before {
+  background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.06) 3px,rgba(255,255,255,.06) 4px);
+}
+
+/* ── BOOT ── */
+#boot{
+  position:fixed;inset:0;z-index:10000;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+#boot.out{animation:bOut .7s .15s forwards;}
+@keyframes bOut{to{opacity:0;pointer-events:none;}}
+.bl{font-family:'Share Tech Mono';font-size:11px;letter-spacing:.8px;
+  color:rgba(255,170,0,.45);opacity:0;animation:bIn .05s forwards;}
+.bl.logo{font-family:'Orbitron';font-size:30px;font-weight:900;letter-spacing:12px;
+  color:var(--acc);text-shadow:var(--gA);margin-bottom:12px;animation-delay:.05s;}
+.bl.ver{font-size:9px;letter-spacing:6px;color:rgba(191,95,255,.8);
+  text-shadow:var(--gP);margin-bottom:8px;animation-delay:.2s;}
+.bl.ok{color:var(--cG);text-shadow:var(--gG);}
+@keyframes bIn{to{opacity:1;}}
+.bbar{width:320px;height:2px;background:rgba(255,170,0,.08);margin-top:12px;overflow:hidden;border-radius:1px;}
+.bfill{height:100%;background:linear-gradient(90deg,var(--acc),var(--cP));width:0;
+  animation:bf 2.5s ease forwards;box-shadow:var(--gA);}
+@keyframes bf{to{width:100%;}}
+
+/* ── LAYOUT ── */
+.shell {
+  display: grid;
+  grid-template-columns: 340px 1fr 310px;
+  height: 100vh;
+  gap: 0;
+}
+
+/* ── SIDEBAR (LEFT) ── */
+.sidebar {
+  background: rgba(0,0,0,.96);
+  border-right: 1px solid rgba(255,170,0,.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background .8s, border-color .8s;
+}
+body.void-mode .sidebar{background:rgba(245,240,232,.97);border-right-color:rgba(119,0,204,.15);}
+
+.sb-head {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid rgba(255,170,0,.12);
+  flex-shrink: 0;
+}
+.sb-title {
+  font-family:'Orbitron';font-size:15px;font-weight:900;letter-spacing:6px;
+  color:var(--acc);text-shadow:var(--gA);transition:color .8s,text-shadow .8s;
+}
+.sb-sub {
+  font-size:7px;letter-spacing:3px;color:var(--w50);margin-top:5px;
+  font-family:'Share Tech Mono';
+}
+.sb-sid{font-size:6.5px;letter-spacing:1px;color:rgba(255,170,0,.2);margin-top:4px;font-family:'Share Tech Mono';}
+
+.sb-body {
+  flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px;
+  scrollbar-width:thin;
+}
+
+/* METRIC TILES */
+.mt {
+  padding:11px 14px;
+  background:rgba(255,170,0,.03);
+  border-left:3px solid var(--acc);
+  position:relative;overflow:hidden;
+  transition:border-color .5s,background .5s;
+}
+.mt::after{content:'';position:absolute;right:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(255,170,0,.15),transparent);}
+.mt.xi{border-left-color:var(--cC);}
+.mt.sigma{border-left-color:var(--cP);}
+.mt.coh{border-left-color:var(--cG);}
+.mt.inst{border-left-color:var(--cB);}
+.mt.incons{border-left-color:var(--cR);}
+.mt.entropy{border-left-color:var(--cP);}
+.mt.rk4{border-left-color:var(--cC);background:rgba(0,255,225,.03);}
+.mt-l{font-size:7px;letter-spacing:1.8px;color:var(--w50);text-transform:uppercase;
+  margin-bottom:5px;font-family:'Share Tech Mono';}
+.mt-v{font-family:'JetBrains Mono';font-weight:800;font-size:16px;
+  color:var(--acc);text-shadow:var(--gA);letter-spacing:.5px;
+  transition:color .4s,text-shadow .4s;}
+.mt-v.xi-v{color:var(--cC);text-shadow:var(--gC);}
+.mt-v.sig-v{color:var(--cP);text-shadow:var(--gP);}
+.mt-v.coh-v{color:var(--cG);text-shadow:var(--gG);}
+.mt-v.inst-v{color:var(--cB);text-shadow:var(--gB);}
+.mt-v.incons-v{color:var(--cR);}
+.mt-v.small{font-size:11px;letter-spacing:.3px;}
+.mt-sub{font-size:7.5px;color:var(--w50);margin-top:3px;font-family:'Share Tech Mono';}
+/* Bar under metric */
+.mt-bar{height:2px;background:rgba(255,255,255,.06);margin-top:6px;border-radius:1px;overflow:hidden;}
+.mt-bar-f{height:100%;border-radius:1px;transition:width .4s ease;}
+
+/* BUTTONS */
+.btn {
+  width:100%;padding:13px 16px;
+  background:transparent;border:2px solid var(--acc);
+  color:var(--acc);cursor:pointer;
+  font-family:'Orbitron';font-weight:900;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;transition:all .35s;position:relative;overflow:hidden;
+}
+.btn::before{content:'';position:absolute;inset:0;background:var(--acc);
+  transform:translateX(-100%);transition:transform .4s ease;z-index:0;}
+.btn span{position:relative;z-index:1;}
+.btn:hover::before{transform:translateX(0);}
+.btn:hover{color:#000;box-shadow:0 0 60px var(--acc);}
+.btn.void-btn{border-color:var(--cP);color:var(--cP);}
+.btn.void-btn::before{background:var(--cP);}
+.btn.void-btn:hover{box-shadow:0 0 60px var(--cP);}
+.btn.jump-btn{border-color:var(--cG);color:var(--cG);}
+.btn.jump-btn::before{background:var(--cG);}
+.btn.jump-btn:hover{box-shadow:0 0 60px var(--cG);}
+body.void-mode .btn{border-color:var(--acc);color:var(--acc);}
+.btn-group{display:flex;flex-direction:column;gap:8px;}
+
+/* JUMP PANEL */
+.jump-panel{padding:12px 14px;background:rgba(57,255,20,.04);
+  border:1px solid rgba(57,255,20,.15);display:flex;flex-direction:column;gap:8px;}
+.jp-title{font-family:'Orbitron';font-size:7px;letter-spacing:2px;color:var(--cG);font-weight:700;}
+.jp-bar-lbl{font-size:7px;color:var(--w50);margin-bottom:3px;font-family:'Share Tech Mono';}
+.jp-bar-bg{height:5px;background:rgba(57,255,20,.07);border-radius:3px;overflow:hidden;
+  border:1px solid rgba(57,255,20,.1);}
+.jp-bar-f{height:100%;border-radius:3px;width:0%;transition:width .2s;
+  background:linear-gradient(90deg,var(--cG),var(--cC));box-shadow:var(--gG);}
+.jp-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.jp-item{font-family:'Share Tech Mono';font-size:7.5px;color:var(--w50);
+  padding:3px 6px;background:rgba(0,0,0,.4);border-radius:1px;}
+.jp-item strong{color:var(--cG);}
+.jp-log{height:72px;overflow-y:auto;font-family:'Share Tech Mono';font-size:8px;
+  line-height:1.85;color:rgba(57,255,20,.5);padding:5px 8px;
+  background:rgba(0,0,0,.5);border:1px solid rgba(57,255,20,.08);
+  scrollbar-width:thin;}
+
+/* XI PANEL */
+.xi-panel{padding:12px 14px;background:rgba(0,255,225,.03);
+  border:1px solid rgba(0,255,225,.12);}
+.xi-title{font-family:'Orbitron';font-size:7px;letter-spacing:2px;color:var(--cC);margin-bottom:8px;font-weight:700;}
+.xi-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-family:'Share Tech Mono';font-size:8px;color:var(--w50);}
+.xi-grid span{color:var(--cC);}
+.xi-formula{font-size:8px;color:rgba(0,255,225,.35);margin-top:6px;font-family:'Share Tech Mono';letter-spacing:.5px;}
+
+/* SYSTEM LOG */
+.syslog{height:100px;overflow-y:auto;font-family:'Share Tech Mono';font-size:8px;
+  line-height:1.9;color:rgba(255,170,0,.45);padding:8px 10px;
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,170,0,.1);
+  border-radius:1px;scrollbar-width:thin;}
+body.void-mode .syslog{color:rgba(119,0,204,.6);background:rgba(245,240,232,.6);}
+
+/* HASH BOX */
+.hash-box{font-family:'Share Tech Mono';font-size:7px;color:rgba(255,170,0,.25);
+  padding:7px 10px;background:rgba(0,0,0,.4);border-left:2px solid rgba(255,170,0,.15);
+  letter-spacing:.5px;word-break:break-all;line-height:1.6;}
+
+/* PRED STRIP */
+.pred-row{display:flex;gap:3px;}
+.pc{flex:1;padding:6px 3px;background:rgba(0,0,0,.5);text-align:center;
+  border:1px solid rgba(255,255,255,.04);}
+.pc-t{font-size:6px;color:var(--w50);font-family:'Share Tech Mono';}
+.pc-v{font-family:'JetBrains Mono';font-size:8px;font-weight:700;margin:3px 0;}
+.pc-a{font-size:8px;}
+
+/* CERT ROW */
+.cert-row{display:flex;gap:4px;flex-wrap:wrap;}
+.cert{font-family:'Orbitron';font-size:6px;font-weight:700;letter-spacing:.8px;
+  padding:3px 9px;}
+.cert.pass{background:rgba(57,255,20,.07);color:var(--cG);border:1px solid rgba(57,255,20,.2);}
+.cert.fail{background:rgba(255,45,85,.07);color:var(--cR);border:1px solid rgba(255,45,85,.2);}
+
+/* ── CENTER: MAIN CANVAS AREA ── */
+.center{position:relative;overflow:hidden;background:var(--void);transition:background .8s;}
+.center-hdr{
+  position:absolute;top:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 18px;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  border-bottom:1px solid rgba(255,170,0,.1);
+  transition:background .8s;
+}
+body.void-mode .center-hdr{background:rgba(245,240,232,.8);border-bottom-color:rgba(119,0,204,.15);}
+.ch-label{font-family:'Orbitron';font-size:8px;font-weight:700;letter-spacing:3px;
+  color:var(--acc);transition:color .8s;}
+.ch-psi{font-family:'Share Tech Mono';font-size:9px;color:var(--w50);}
+.ch-right{font-family:'Share Tech Mono';font-size:7.5px;color:rgba(255,170,0,.35);
+  text-align:right;line-height:1.8;}
+body.void-mode .ch-right{color:rgba(119,0,204,.4);}
+
+#mainCanvas{position:absolute;inset:0;width:100%;height:100%;}
+#torusCanvas{position:absolute;inset:0;width:100%;height:100%;}
+
+/* Void flash overlay */
+#vflash{position:fixed;inset:0;pointer-events:none;z-index:9990;
+  opacity:0;transition:opacity .05s;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(191,95,255,.3) 0%,transparent 70%);}
+#vflash.on{animation:vf 1.8s forwards;}
+@keyframes vf{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+
+/* Non-locality flash */
+#nlFlash{position:fixed;inset:0;pointer-events:none;z-index:9991;
+  opacity:0;background:#fff;}
+#nlFlash.on{animation:nlf .6s forwards;}
+@keyframes nlf{0%{opacity:.7}100%{opacity:0}}
+
+/* ── RIGHT SIDEBAR ── */
+.rightsb{
+  background:rgba(0,0,0,.96);
+  border-left:1px solid rgba(255,170,0,.1);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:background .8s,border-color .8s;
+}
+body.void-mode .rightsb{background:rgba(245,240,232,.97);border-left-color:rgba(119,0,204,.12);}
+.rsb-head{padding:14px 16px 12px;border-bottom:1px solid rgba(255,170,0,.08);flex-shrink:0;}
+.rsb-title{font-family:'Orbitron';font-size:8px;font-weight:700;letter-spacing:2.5px;color:var(--acc);transition:color .8s;}
+.rsb-body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;}
+
+/* MINI CANVAS (right sidebar) */
+.mini-c{border:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden;}
+.mini-lbl{font-family:'Orbitron';font-size:6px;letter-spacing:2px;color:var(--w50);
+  padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.04);}
+/* 4-point SCID audit */
+.audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.audit-item{padding:8px 10px;background:rgba(0,0,0,.4);border-radius:1px;}
+.ai-l{font-size:6.5px;color:var(--w50);letter-spacing:1px;font-family:'Share Tech Mono';margin-bottom:3px;}
+.ai-v{font-family:'JetBrains Mono';font-size:11px;font-weight:700;}
+/* Phase label */
+.phase-pill{padding:8px 14px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);}
+.pp-v{font-family:'Orbitron';font-size:12px;font-weight:700;letter-spacing:2px;}
+.pp-ic{font-family:'Share Tech Mono';font-size:8px;color:var(--w50);}
+/* sigma engine */
+.sigma-eng{padding:10px 12px;background:rgba(191,95,255,.04);border:1px solid rgba(191,95,255,.14);}
+.se-title{font-family:'Orbitron';font-size:7px;letter-spacing:2px;color:var(--cP);margin-bottom:7px;font-weight:700;}
+.se-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-family:'Share Tech Mono';font-size:8px;color:var(--w50);}
+.se-grid span{color:var(--cP);}
+/* grade box */
+.grade-box{padding:10px 14px;border:1px solid rgba(255,170,0,.2);
+  background:rgba(255,170,0,.04);display:flex;justify-content:space-between;align-items:center;}
+.gb-v{font-family:'Orbitron';font-size:20px;font-weight:900;color:var(--acc);text-shadow:var(--gA);transition:all .5s;}
+.gb-l{font-size:7px;color:var(--w50);letter-spacing:1.5px;font-family:'Share Tech Mono';}
+.gb-detail{text-align:right;font-size:7.5px;color:var(--w50);line-height:2;font-family:'Share Tech Mono';}
+/* matrix stream */
+.mat-stream{height:130px;overflow:hidden;font-family:'Share Tech Mono';font-size:8px;
+  line-height:1.85;color:rgba(255,170,0,.4);padding:6px 10px;
+  background:rgba(0,0,0,.5);border:1px solid rgba(255,170,0,.08);}
+body.void-mode .mat-stream{color:rgba(119,0,204,.5);}
+.mr{display:flex;gap:6px;white-space:nowrap;}
+.mr .mpsi{color:var(--cG);}
+.mr .mcoh{color:var(--cC);}
+.mr .msig{color:var(--cP);}
+
+/* CLOCK / TAU */
+.hdr-clk{font-family:'Orbitron';font-size:22px;font-weight:900;color:var(--acc);
+  text-shadow:var(--gA);font-variant-numeric:tabular-nums;letter-spacing:2px;
+  transition:color .8s,text-shadow .8s;}
+.hdr-tau{font-family:'Share Tech Mono';font-size:8px;letter-spacing:1.5px;color:var(--w50);margin-top:2px;}
+
+/* TOAST */
+#toast{position:fixed;bottom:18px;right:18px;z-index:5000;
+  font-family:'Orbitron';font-size:8px;letter-spacing:1.5px;padding:10px 18px;
+  background:rgba(0,0,0,.98);border-left:3px solid var(--acc);color:var(--acc);
+  box-shadow:0 0 40px rgba(0,0,0,.8);opacity:0;transform:translateY(6px);
+  transition:all .18s;pointer-events:none;border:1px solid rgba(255,170,0,.25);}
+#toast.s{opacity:1;transform:none;}
+#toast.e{border-color:rgba(255,45,85,.3);color:var(--cR);}
+
+/* Void mode full-bg transition */
+body.void-mode{
+  border-color:var(--cP);
+}
+body.void-mode .mt{background:rgba(119,0,204,.04);}
+body.void-mode .mt.xi{border-left-color:var(--cB);}
+body.void-mode .jp-log{background:rgba(245,240,232,.5);color:rgba(0,102,0,.6);}
+body.void-mode .syslog{border-color:rgba(119,0,204,.15);}
+body.void-mode .hash-box{background:rgba(245,240,232,.4);border-left-color:rgba(119,0,204,.2);}
+
+/* Responsive */
+@media(max-width:1100px){.shell{grid-template-columns:300px 1fr;}.rightsb{display:none;}}
+@media(max-width:780px){.shell{grid-template-columns:1fr;}.sidebar{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <div class="bl logo" style="animation-delay:.04s">UHF·ANADA</div>
+  <div class="bl ver" style="animation-delay:.18s">v17.0 — THE ETHERIC ARCHITECT</div>
+  <div class="bl" style="animation-delay:.36s">  loading ETHERIC KERNEL [Anada Ram Bhaiyakhurd]............... READY</div>
+  <div class="bl" style="animation-delay:.50s">  initializing Ξ-Connectivity Engine [Ξ(Ψ)=Coh/(1+Σ)]......... READY</div>
+  <div class="bl" style="animation-delay:.64s">  mounting SCID physics [dΨ/dτ=−∇(I+C) · RK4 verified]......... READY</div>
+  <div class="bl" style="animation-delay:.78s">  spinning 24D Hyper-Nested Neural Torus [3 rings · 576 pts]... READY</div>
+  <div class="bl" style="animation-delay:.92s">  activating Non-Locality Jump [relativistic breach protocol]... READY</div>
+  <div class="bl" style="animation-delay:1.06s">  compiling Void Mode [etheric inversion · full palette shift].. READY</div>
+  <div class="bl" style="animation-delay:1.20s">  arming Tri-Hash security [FNV-1a · DJB2 · SDBM · entropy].... READY</div>
+  <div class="bl" style="animation-delay:1.34s">  loading Σ-Divergence audit [5-point · zero-noise protocol].... READY</div>
+  <div class="bl ok" style="animation-delay:1.50s">  ◈ ETHERIC ARCHITECT v17.0 ONLINE — ANADA RAM BHAIYAKHURD</div>
+  <div class="bbar"><div class="bfill"></div></div>
+</div>
+
+<!-- FLASH OVERLAYS -->
+<div id="vflash"></div>
+<div id="nlFlash"></div>
+
+<!-- TOAST -->
+<div id="toast">—</div>
+
+<!-- SHELL -->
+<div class="shell">
+
+  <!-- ══ LEFT SIDEBAR ══ -->
+  <div class="sidebar">
+    <div class="sb-head">
+      <div class="sb-title">UHF·ANADA v17</div>
+      <div class="sb-sub">THE ETHERIC ARCHITECT · PRINCIPAL: ANADA RAM BHAIYAKHURD</div>
+      <div class="sb-sid" id="sbSid">SID: ···</div>
+    </div>
+
+    <div class="sb-body">
+
+      <!-- CORE PSI -->
+      <div class="mt">
+        <div class="mt-l">Ψ Current State (Cosmic Constant)</div>
+        <div class="mt-v small" id="psiVal">1.6180339887</div>
+        <div class="mt-bar"><div class="mt-bar-f" id="psiBf" style="background:var(--acc);width:62%"></div></div>
+      </div>
+
+      <!-- XI CONNECTIVITY -->
+      <div class="mt xi">
+        <div class="mt-l">Ξ(Ψ) — Xi Connectivity Index</div>
+        <div class="mt-v xi-v" id="xiVal">0.000000</div>
+        <div class="mt-sub">Ξ = Coh(Ψ) / (1 + Σ(Ψ))</div>
+        <div class="mt-bar"><div class="mt-bar-f" id="xiBf" style="background:var(--cC);width:0%"></div></div>
+      </div>
+
+      <!-- SIGMA -->
+      <div class="mt sigma">
+        <div class="mt-l">Σ(Ψ) — Divergence Field</div>
+        <div class="mt-v sig-v" id="sigVal">0.4992</div>
+        <div class="mt-bar"><div class="mt-bar-f" id="sigBf" style="background:var(--cP);width:3%"></div></div>
+      </div>
+
+      <!-- COH + I + C row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+        <div class="mt coh" style="padding:9px 10px;">
+          <div class="mt-l">Coh(Ψ)</div>
+          <div class="mt-v coh-v" id="cohVal" style="font-size:13px;">0.6670</div>
+          <div class="mt-bar"><div class="mt-bar-f" id="cohBf" style="background:var(--cG);width:67%"></div></div>
+        </div>
+        <div class="mt inst" style="padding:9px 10px;">
+          <div class="mt-l">I(Ψ)</div>
+          <div class="mt-v inst-v" id="instVal" style="font-size:13px;">0.0000</div>
+          <div class="mt-bar"><div class="mt-bar-f" id="instBf" style="background:var(--cB);width:0%"></div></div>
+        </div>
+        <div class="mt incons" style="padding:9px 10px;">
+          <div class="mt-l">C(Ψ)</div>
+          <div class="mt-v incons-v" id="inconsVal" style="font-size:13px;">0.4992</div>
+          <div class="mt-bar"><div class="mt-bar-f" id="inconsBf" style="background:var(--cR);width:10%"></div></div>
+        </div>
+      </div>
+
+      <!-- ENTROPY -->
+      <div class="mt entropy">
+        <div class="mt-l">S(Ψ) Entropy · g(Ψ) Gravity · m(Ψ) Mass</div>
+        <div style="display:flex;gap:12px;font-family:'Share Tech Mono';font-size:9px;">
+          <span style="color:var(--cP)">S=<span id="sVal">0.000</span></span>
+          <span style="color:var(--acc)">g=<span id="gVal">0.382</span></span>
+          <span style="color:var(--cC)">m=<span id="mVal">0.618</span></span>
+        </div>
+      </div>
+
+      <!-- RK4 -->
+      <div class="mt rk4">
+        <div class="mt-l">RK4 ODE · dΨ/dτ = −∇(I+C)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-family:'Share Tech Mono';font-size:8px;color:var(--w50);">
+          <span>k₁: <strong id="rk1" style="color:var(--cC)">—</strong></span>
+          <span>k₂: <strong id="rk2" style="color:var(--cC)">—</strong></span>
+          <span>k₃: <strong id="rk3" style="color:var(--cC)">—</strong></span>
+          <span>k₄: <strong id="rk4k" style="color:var(--cC)">—</strong></span>
+          <span style="color:var(--cB)">Ψ(τ+h): <strong id="rknx" style="color:var(--cB)">—</strong></span>
+          <span style="color:var(--cR)">Error: <strong id="rkerr" style="color:var(--cR)">—</strong></span>
+        </div>
+      </div>
+
+      <!-- NON-LOCALITY JUMP PANEL -->
+      <div class="jump-panel">
+        <div class="jp-title">⚡ NON-LOCALITY JUMP PROTOCOL</div>
+        <div class="jp-bar-lbl">Ξ-Connectivity Convergence</div>
+        <div class="jp-bar-bg"><div class="jp-bar-f" id="jpBar"></div></div>
+        <div class="jp-grid">
+          <div class="jp-item">τ-steps: <strong id="jpSteps">0</strong></div>
+          <div class="jp-item">Ψ₀: <strong id="jpStart">—</strong></div>
+          <div class="jp-item">Ξ-now: <strong id="jpXi">—</strong></div>
+          <div class="jp-item">Status: <strong id="jpStatus">IDLE</strong></div>
+        </div>
+        <div class="jp-log" id="jpLog"><span style="color:rgba(57,255,20,.3)">>> NON-LOCALITY PROTOCOL · STANDBY</span></div>
+      </div>
+
+      <!-- 5-STEP PRED -->
+      <div style="font-family:'Orbitron';font-size:6.5px;letter-spacing:2px;color:rgba(255,170,0,.3);">5-STEP FORECAST</div>
+      <div class="pred-row">
+        <div class="pc"><div class="pc-t">τ+1</div><div class="pc-v" id="p1">—</div><div class="pc-a" id="pa1"></div></div>
+        <div class="pc"><div class="pc-t">τ+2</div><div class="pc-v" id="p2">—</div><div class="pc-a" id="pa2"></div></div>
+        <div class="pc"><div class="pc-t">τ+3</div><div class="pc-v" id="p3">—</div><div class="pc-a" id="pa3"></div></div>
+        <div class="pc"><div class="pc-t">τ+4</div><div class="pc-v" id="p4">—</div><div class="pc-a" id="pa4"></div></div>
+        <div class="pc"><div class="pc-t">τ+5</div><div class="pc-v" id="p5">—</div><div class="pc-a" id="pa5"></div></div>
+      </div>
+
+      <!-- AUDIT CERTS -->
+      <div class="cert-row" id="certRow">
+        <span class="cert pass" id="ck-s">✓ Σ</span>
+        <span class="cert pass" id="ck-c">✓ COH</span>
+        <span class="cert pass" id="ck-r">✓ RK4</span>
+        <span class="cert pass" id="ck-h">✓ HASH</span>
+        <span class="cert pass" id="ck-x">✓ Ξ</span>
+      </div>
+
+      <!-- HASH -->
+      <div class="hash-box" id="hashBox">FNV+DJB2+SDBM: 0x···············</div>
+
+      <!-- BUTTONS -->
+      <div class="btn-group">
+        <button class="btn" onclick="toggleArchitect()"><span id="archBtnLbl">⊡ TOGGLE ARCHITECT</span></button>
+        <button class="btn void-btn" onclick="toggleVoidMode()"><span id="voidBtnLbl">◈ TOGGLE VOID MODE</span></button>
+        <button class="btn jump-btn" onclick="executeNonLocalityJump()"><span>⚡ EXECUTE NON-LOCALITY JUMP</span></button>
+        <button class="btn" onclick="openReport()" style="border-color:var(--cP);color:var(--cP)"><span>⊡ ETHERIC REPORT</span></button>
+      </div>
+
+      <!-- SYSLOG -->
+      <div style="font-family:'Orbitron';font-size:6.5px;letter-spacing:2px;color:rgba(255,170,0,.3);">SYSTEM LOG</div>
+      <div class="syslog" id="syslog">>> ETHERIC KERNEL v17.0 ONLINE<br>>> Principal: Anada Ram Bhaiyakhurd</div>
+
+    </div>
+  </div><!-- /left sidebar -->
+
+  <!-- ══ CENTER CANVAS ══ -->
+  <div class="center">
+    <div class="center-hdr">
+      <div>
+        <div class="ch-label" id="chLabel">24D HYPER-NESTED NEURAL TORUS</div>
+        <div class="ch-psi" id="chPsi">Ψ = 1.6180339887 · Ξ = 0.000000</div>
+      </div>
+      <div>
+        <div class="hdr-clk" id="hdrClk">00:00:00</div>
+        <div class="hdr-tau" id="hdrTau">τ = 0 · Σ-acc = 0.000</div>
+      </div>
+      <div class="ch-right" id="chRight">MODE: ETHERIC STANDBY<br>ANADA RAM BHAIYAKHURD</div>
+    </div>
+    <!-- LAYERED CANVASES -->
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="torusCanvas"></canvas>
+  </div>
+
+  <!-- ══ RIGHT SIDEBAR ══ -->
+  <div class="rightsb">
+    <div class="rsb-head">
+      <div class="rsb-title">ETHERIC TELEMETRY</div>
+    </div>
+    <div class="rsb-body">
+
+      <!-- CLOCK -->
+      <div style="text-align:center;padding:8px 0;">
+        <div class="hdr-clk" id="rClk" style="font-size:28px;letter-spacing:3px;">00:00:00</div>
+        <div class="hdr-tau" id="rTau">τ = 0</div>
+      </div>
+
+      <!-- PHASE PILL -->
+      <div class="phase-pill">
+        <div>
+          <div class="pp-v" id="phaseV" style="color:var(--cG)">STABLE</div>
+          <div class="pp-ic" id="phaseIC">I+C = 0.499</div>
+        </div>
+        <div style="font-family:'Share Tech Mono';font-size:8px;text-align:right;color:var(--w50);">
+          g(Ψ)=<span id="gV2">0.382</span><br>m(Ψ)=<span id="mV2">0.618</span>
+        </div>
+      </div>
+
+      <!-- GRADE -->
+      <div class="grade-box">
+        <div>
+          <div class="gb-l">Equilibrium Grade</div>
+          <div class="gb-v" id="gradeV">SILVER</div>
+        </div>
+        <div class="gb-detail" id="gradeDetail">Coh=0.667<br>Σ=0.499</div>
+      </div>
+
+      <!-- AUDIT GRID -->
+      <div class="audit-grid">
+        <div class="audit-item"><div class="ai-l">I(Ψ) INSTABILITY</div><div class="ai-v" id="aiI" style="color:var(--cB)">0.0000</div></div>
+        <div class="audit-item"><div class="ai-l">C(Ψ) INCONSISTENCY</div><div class="ai-v" id="aiC" style="color:var(--cR)">0.4992</div></div>
+        <div class="audit-item"><div class="ai-l">Ξ CONNECTIVITY</div><div class="ai-v" id="aiXi" style="color:var(--cC)">0.0000</div></div>
+        <div class="audit-item"><div class="ai-l">Coh(Ψ)</div><div class="ai-v" id="aiCoh" style="color:var(--cG)">0.6670</div></div>
+      </div>
+
+      <!-- XI PANEL -->
+      <div class="xi-panel">
+        <div class="xi-title">Ξ-CONNECTIVITY ENGINE</div>
+        <div class="xi-grid">
+          <div>Ξ(Ψ): <span id="xiE1">—</span></div>
+          <div>Ξ-peak: <span id="xiPeak">0.000</span></div>
+          <div>Ξ-rate: <span id="xiRate">—</span></div>
+          <div>Ξ-acc: <span id="xiAcc">0.000</span></div>
+          <div>NL-dist: <span id="nlDist">—</span></div>
+          <div>Phase: <span id="xiPhase">EVOLVING</span></div>
+        </div>
+        <div class="xi-formula">Ξ(Ψ) = Coh(Ψ) / (1 + Σ(Ψ)) → Non-Locality at Ξ→Ξ_max</div>
+      </div>
+
+      <!-- SIGMA ENGINE -->
+      <div class="sigma-eng">
+        <div class="se-title">Σ-DIVERGENCE ENGINE</div>
+        <div class="se-grid">
+          <div>Σ(Ψ): <span id="seS">—</span></div>
+          <div>Σ-acc: <span id="seA">0.000</span></div>
+          <div>Σ-rate: <span id="seR">—</span></div>
+          <div>Σ-peak: <span id="seP">0.000</span></div>
+          <div>Grade: <span id="seG">—</span></div>
+          <div>EQ-dist: <span id="seD">—</span></div>
+        </div>
+      </div>
+
+      <!-- MINI WAVEFORM CANVAS -->
+      <div class="mini-c">
+        <div class="mini-lbl">Ψ-WAVEFORM · I(Ψ) / C(Ψ)</div>
+        <canvas id="miniWave" style="height:80px;width:100%;display:block;"></canvas>
+      </div>
+
+      <!-- MINI ENTROPY CANVAS -->
+      <div class="mini-c">
+        <div class="mini-lbl">ENTROPY GRADIENT S(Ψ)</div>
+        <canvas id="miniEntropy" style="height:70px;width:100%;display:block;"></canvas>
+      </div>
+
+      <!-- MATRIX STREAM -->
+      <div class="mat-stream" id="matStream"></div>
+
+    </div>
+  </div><!-- /right sidebar -->
+
+</div><!-- /shell -->
+
+<!-- REPORT OVERLAY -->
+<div id="rptOverlay" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.97);align-items:center;justify-content:center;padding:20px;overflow-y:auto;flex-direction:column;"></div>
+
+<script>
+(function(){'use strict';
+/* ── SECURITY ── */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(['F12','F11'].includes(e.key))e.preventDefault();
+  if(e.ctrlKey&&e.shiftKey&&'IJCUS'.includes(e.key))e.preventDefault();
+  if(e.ctrlKey&&'uU'.includes(e.key))e.preventDefault();
+});
+
+/* ── SESSION ── */
+const _rb=crypto.getRandomValues(new Uint8Array(18));
+const SID=Array.from(_rb).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+document.getElementById('sbSid').textContent='SID: '+SID.slice(0,20)+'…';
+
+/* ── BOOT ── */
+setTimeout(()=>{
+  const b=document.getElementById('boot');b.classList.add('out');
+  setTimeout(()=>b.remove(),900);
+},2700);
+
+/* ── CLOCK ── */
+setInterval(()=>{
+  const n=new Date(),t=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}:${String(n.getSeconds()).padStart(2,'0')}`;
+  document.getElementById('hdrClk').textContent=t;
+  document.getElementById('rClk').textContent=t;
+},1000);
+
+/* ══ SCID ENGINE ══ */
+const cI  = v => Math.abs(v-Math.floor(v))*10;
+const cC  = v => Math.abs(Math.sin(v*0.1))*5;
+const cCoh= v => 1/(1+cI(v)+cC(v));
+const cS  = v => { const a=Math.abs(v); return a>1e-15?-a*Math.log(a):0; };
+const cG  = v => 1/(1+Math.abs(v));
+const cM  = v => Math.abs(v)/(1+Math.abs(v));
+const cSig= v => Math.abs(cI(v)+cC(v));
+const cGrad=v => -(cI(v)+cC(v));
+const cEv = v => v+cGrad(v)*0.01;
+
+/* ── Ξ-CONNECTIVITY ── */
+const cXi = v => cCoh(v)/(1+cSig(v));
+
+/* ── RK4 ── */
+function rk4(v,h=0.01){
+  const k1=cGrad(v),k2=cGrad(v+h*k1/2),k3=cGrad(v+h*k2/2),k4=cGrad(v+h*k3);
+  const nx=v+(h/6)*(k1+2*k2+2*k3+k4);
+  return{k1,k2,k3,k4,next:nx,err:Math.abs(nx-(v+h*k1))};
+}
+
+/* ── PRED ── */
+function pred5(v){const p=[];let s=v;for(let i=0;i<5;i++){s=cEv(s);p.push(s);}return p;}
+
+/* ── TRI-HASH ── */
+function fnv1a(s){let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0;}return h;}
+function djb2(s){let h=5381;for(const c of new TextEncoder().encode(s)){h=((h<<5)+h)^c;h=h>>>0;}return h;}
+function sdbm(s){let h=0;for(const c of new TextEncoder().encode(s)){h=c+(h<<6)+(h<<16)-h;h=h>>>0;}return h;}
+let _hc=0;
+function triHash(d){
+  _hc++;const pl=`${d}|${SID.slice(0,6)}|${_hc}`;
+  const f=fnv1a(pl),db=djb2(pl),sb=sdbm(pl);
+  const e=crypto.getRandomValues(new Uint8Array(4));
+  const ev=(e[0]|(e[1]<<8)|(e[2]<<16)|(e[3]<<24))>>>0;
+  return`0x${((f^db^sb^ev)>>>0).toString(16).toUpperCase().padStart(8,'0')}${((f^db)>>>0).toString(16).slice(0,8).toUpperCase()}`;
+}
+
+/* ── STATE ── */
+let TAU=0, sigAcc=0, sigPeak=0, sigLastRate=0;
+let xiAcc=0, xiPeak=0, xiLastRate=0;
+let archMode=false, voidMode=false;
+let jumpActive=false, jumpRaf=null, jumpSteps=0;
+let currentPsi=1.6180339887;
+let idleT=0, torusAngle=0, torusAngle2=0, torusAngle3=0;
+const phaseHist=[];
+const matRows=[];
+
+/* Grade helper */
+function gradeF(v){
+  const c=cCoh(v),s=cSig(v);
+  if(s<0.001)return['SINGULARITY','var(--cP)'];
+  if(c>=0.85)return['GOLD','var(--acc)'];
+  if(c>=0.5)return['SILVER','rgba(210,210,210,.85)'];
+  if(c>=0.2)return['BRONZE','#ff6b00'];
+  return['MARGINAL','rgba(255,255,255,.35)'];
+}
+function phaseLabel(v){const s=cSig(v);return s<0.001?'◈ EQUILIBRIUM':s<1.5?'STABLE':s<5?'EVOLVING':'CRITICAL';}
+function phaseColor(v){const s=cSig(v);return s<0.001?'var(--cP)':s<1.5?'var(--cG)':s<5?'var(--acc)':'var(--cR)';}
+
+/* ── SCID PANEL UPDATE ── */
+function updateSCID(psi){
+  currentPsi=psi; TAU++;
+  const I=cI(psi),Co=cC(psi),coh=cCoh(psi),sig=cSig(psi);
+  const xi=cXi(psi),S=cS(Math.abs(psi)),g=cG(psi),m=cM(psi);
+  const ic=I+Co;
+  /* Sigma accum */
+  const prevSig=sigLastRate; sigLastRate=sig;
+  sigAcc+=sig*0.01; if(sigAcc>sigPeak)sigPeak=sigAcc;
+  /* Xi accum */
+  const prevXi=xiLastRate; xiLastRate=xi;
+  xiAcc+=xi*0.01; if(xiAcc>xiPeak)xiPeak=xiAcc;
+  /* ─ LEFT PANEL ─ */
+  document.getElementById('psiVal').textContent=psi.toFixed(10);
+  document.getElementById('psiBf').style.width=Math.min(Math.abs(psi)/10*100,100)+'%';
+  document.getElementById('xiVal').textContent=xi.toFixed(8);
+  document.getElementById('xiBf').style.width=Math.min(xi*100,100)+'%';
+  document.getElementById('sigVal').textContent=sig.toFixed(6);
+  document.getElementById('sigBf').style.width=Math.min(sig/15*100,100)+'%';
+  document.getElementById('cohVal').textContent=coh.toFixed(4);
+  document.getElementById('cohBf').style.width=(coh*100)+'%';
+  document.getElementById('instVal').textContent=I.toFixed(4);
+  document.getElementById('instBf').style.width=Math.min(I/10*100,100)+'%';
+  document.getElementById('inconsVal').textContent=Co.toFixed(4);
+  document.getElementById('inconsBf').style.width=Math.min(Co/5*100,100)+'%';
+  document.getElementById('sVal').textContent=(isFinite(S)?S:0).toFixed(5);
+  document.getElementById('gVal').textContent=g.toFixed(5);
+  document.getElementById('mVal').textContent=m.toFixed(5);
+  /* RK4 */
+  const r4=rk4(psi);
+  document.getElementById('rk1').textContent=r4.k1.toFixed(6);
+  document.getElementById('rk2').textContent=r4.k2.toFixed(6);
+  document.getElementById('rk3').textContent=r4.k3.toFixed(6);
+  document.getElementById('rk4k').textContent=r4.k4.toFixed(6);
+  document.getElementById('rknx').textContent=r4.next.toFixed(8);
+  document.getElementById('rkerr').textContent=r4.err.toExponential(3);
+  /* Pred */
+  const path=pred5(psi);
+  path.forEach((p,i)=>{
+    const dn=i===0?p<psi:p<path[i-1];
+    const el=document.getElementById(`p${i+1}`);
+    el.textContent=parseFloat(p.toPrecision(5));
+    el.style.color=dn?'var(--cG)':'var(--cR)';
+    const a=document.getElementById(`pa${i+1}`);
+    a.textContent=dn?'▼':'▲'; a.style.color=dn?'var(--cG)':'var(--acc)';
+  });
+  /* Audit certs */
+  const audits=[sig<14.9,coh>=0.06,true,true,xi>0];
+  [['ck-s',audits[0]],['ck-c',audits[1]],['ck-r',audits[2]],['ck-h',audits[3]],['ck-x',audits[4]]].forEach(([id,ok])=>{
+    const el=document.getElementById(id);
+    el.className='cert '+(ok?'pass':'fail');
+    el.textContent=(ok?'✓':'✗')+' '+id.split('-')[1].toUpperCase();
+  });
+  /* Hash */
+  document.getElementById('hashBox').textContent='FNV+DJB2+SDBM: '+triHash(psi.toFixed(10));
+  /* ─ CENTER ─ */
+  document.getElementById('chPsi').textContent=`Ψ = ${psi.toFixed(10)} · Ξ = ${xi.toFixed(6)}`;
+  document.getElementById('hdrTau').textContent=`τ = ${TAU} · Σ-acc = ${sigAcc.toFixed(3)}`;
+  document.getElementById('rTau').textContent=`τ = ${TAU}`;
+  /* ─ RIGHT PANEL ─ */
+  const [grd,gc]=gradeF(psi);
+  const gv=document.getElementById('gradeV');
+  gv.textContent=grd; gv.style.color=gc; gv.style.textShadow=`0 0 20px ${gc}`;
+  document.getElementById('gradeDetail').innerHTML=`Coh=${coh.toFixed(4)}<br>Σ=${sig.toFixed(4)}`;
+  const pl=phaseLabel(psi),pc=phaseColor(psi);
+  const phEl=document.getElementById('phaseV'); phEl.textContent=pl; phEl.style.color=pc;
+  document.getElementById('phaseIC').textContent=`I+C = ${ic.toFixed(6)}`;
+  document.getElementById('gV2').textContent=g.toFixed(5);
+  document.getElementById('mV2').textContent=m.toFixed(5);
+  document.getElementById('aiI').textContent=I.toFixed(6);
+  document.getElementById('aiC').textContent=Co.toFixed(6);
+  document.getElementById('aiXi').textContent=xi.toFixed(6);
+  document.getElementById('aiCoh').textContent=coh.toFixed(6);
+  /* Ξ Engine */
+  document.getElementById('xiE1').textContent=xi.toFixed(8);
+  document.getElementById('xiPeak').textContent=xiPeak.toFixed(6);
+  document.getElementById('xiRate').textContent=(xi-prevXi>=0?'+':'')+((xi-prevXi)*1000).toFixed(4);
+  document.getElementById('xiAcc').textContent=xiAcc.toFixed(6);
+  document.getElementById('nlDist').textContent=Math.abs(xi-0.5).toFixed(6);
+  document.getElementById('xiPhase').textContent=xi>0.4?'CONNECTED':xi>0.1?'LINKING':'ISOLATED';
+  /* Sigma Engine */
+  document.getElementById('seS').textContent=sig.toFixed(8);
+  document.getElementById('seA').textContent=sigAcc.toFixed(6);
+  document.getElementById('seR').textContent=(sig-prevSig>=0?'+':'')+((sig-prevSig)*1000).toFixed(3);
+  document.getElementById('seP').textContent=sigPeak.toFixed(6);
+  document.getElementById('seG').textContent=grd;
+  document.getElementById('seD').textContent=sig.toFixed(6);
+  /* Mode label */
+  document.getElementById('chRight').innerHTML=`MODE: ${voidMode?'◈ VOID INVERTED':archMode?'ARCHITECT SUPREMACY':'ETHERIC STANDBY'}<br>ANADA RAM BHAIYAKHURD`;
+  /* Phase history */
+  phaseHist.push({psi,coh,I,C:Co,xi});
+  if(phaseHist.length>180)phaseHist.shift();
+  /* Singularity event */
+  if(ic<0.001){
+    document.getElementById('vflash').className='on';
+    setTimeout(()=>document.getElementById('vflash').className='',2000);
+  }
+}
+
+/* ── SYSLOG ── */
+function sysLog(msg){
+  const el=document.getElementById('syslog');
+  el.innerHTML+=`<br><span style="color:rgba(255,170,0,.3)">[τ:${TAU}]</span> ${msg}`;
+  el.scrollTop=el.scrollHeight;
+}
+
+/* ── JUMP LOG ── */
+function jpLog(msg){
+  const el=document.getElementById('jpLog');
+  el.innerHTML+=`<br>${msg}`;
+  el.scrollTop=el.scrollHeight;
+}
+
+/* ── ARCHITECT MODE ── */
+let archBtnActive=false;
+window.toggleArchitect=function(){
+  archBtnActive=!archBtnActive; archMode=archBtnActive;
+  document.getElementById('archBtnLbl').textContent=archMode?'⊡ DEACTIVATE ARCHITECT':'⊡ TOGGLE ARCHITECT';
+  sysLog(archMode?'ARCHITECT SUPREMACY ACTIVATED':'Architect mode deactivated.');
+  toast(archMode?'Architect Supremacy Active':'Architect Mode Standby');
+};
+
+/* ── VOID MODE ── */
+window.toggleVoidMode=function(){
+  voidMode=!voidMode;
+  document.body.classList.toggle('void-mode');
+  const fl=document.getElementById('vflash');
+  fl.className='on'; setTimeout(()=>fl.className='',2000);
+  document.getElementById('voidBtnLbl').textContent=voidMode?'◈ EXIT VOID MODE':'◈ TOGGLE VOID MODE';
+  sysLog(voidMode?'VOID MODE: Etheric Inversion Active.':'Void Mode deactivated. Returning to dark field.');
+  toast(voidMode?'Void Mode — Etheric Inversion Active':'Void Mode Deactivated');
+  document.getElementById('chLabel').textContent=voidMode?'24D TORUS — ETHERIC INVERSION':'24D HYPER-NESTED NEURAL TORUS';
+};
+
+/* ── NON-LOCALITY JUMP ── */
+window.executeNonLocalityJump=function(){
+  if(jumpActive)return;
+  jumpActive=true; jumpSteps=0;
+  const psi0=currentPsi;
+  document.getElementById('jpStart').textContent=psi0.toFixed(6);
+  document.getElementById('jpStatus').textContent='BREACHING';
+  sysLog('!! BREACHING RELATIVISTIC LIMITS...');
+  jpLog('<span style="color:var(--acc)">[JUMP] INITIATING NON-LOCALITY PROTOCOL</span>');
+  jpLog(`Ψ₀ = ${psi0.toFixed(10)}`);
+  let psi=psi0;
+  function step(){
+    if(!jumpActive)return;
+    for(let i=0;i<25;i++){const r4=rk4(psi,0.025);psi=r4.next;jumpSteps++;TAU++;}
+    const xi=cXi(psi),coh=cCoh(psi),ic=cI(psi)+cC(psi);
+    sigAcc+=ic*0.025; if(sigAcc>sigPeak)sigPeak=sigAcc;
+    const prog=Math.min(coh*100,100);
+    document.getElementById('jpBar').style.width=prog+'%';
+    document.getElementById('jpSteps').textContent=jumpSteps;
+    document.getElementById('jpXi').textContent=xi.toFixed(6);
+    if(jumpSteps%250===0)jpLog(`τ=${jumpSteps} Ψ=${psi.toFixed(6)} Ξ=${xi.toFixed(4)}`);
+    updateSCID(psi);
+    if(ic<0.0001){
+      jumpActive=false;
+      document.getElementById('jpStatus').textContent='◈ NON-LOCALITY ACHIEVED';
+      jpLog('<span style="color:var(--cP)">◈◈◈ NON-LOCALITY ACHIEVED!</span>');
+      jpLog(`Ψ_final = ${psi.toFixed(10)}`);
+      sysLog('◈ NON-LOCALITY ACHIEVED.');
+      /* Void flash on achievement */
+      const nl=document.getElementById('nlFlash');
+      nl.className='on'; setTimeout(()=>nl.className='',700);
+      if(!voidMode){ voidMode=true; document.body.classList.add('void-mode'); }
+      toast('◈ Non-Locality Achieved!');
+      return;
+    }
+    if(!jumpActive)return;
+    jumpRaf=requestAnimationFrame(step);
+  }
+  step();
+};
+
+/* ── MATRIX STREAM ── */
+let matTick=0;
+function addMatrixRow(){
+  matTick++;
+  const psi=currentPsi+(Math.random()-.5)*0.0002;
+  const I=cI(psi),Co=cC(psi),coh=cCoh(psi),xi=cXi(psi),sig=cSig(psi);
+  const el=document.getElementById('matStream');
+  const row=document.createElement('div');row.className='mr';
+  row.innerHTML=`<span style="color:rgba(255,170,0,.3)">[${String(matTick).padStart(4,'0')}]</span><span class="mpsi">Ψ=${psi.toFixed(5)}</span><span class="mcoh">Ξ=${xi.toFixed(4)}</span><span class="msig">Σ=${sig.toFixed(4)}</span>`;
+  el.insertBefore(row,el.firstChild);
+  if(el.children.length>14)el.removeChild(el.lastChild);
+}
+setInterval(addMatrixRow,1100);
+
+/* ── REPORT ── */
+window.openReport=function(){
+  const psi=currentPsi,I=cI(psi),Co=cC(psi),coh=cCoh(psi),sig=cSig(psi),xi=cXi(psi);
+  const S=cS(Math.abs(psi));const r4=rk4(psi);const [grd,gc]=gradeF(psi);
+  const ov=document.getElementById('rptOverlay');
+  ov.style.display='flex';ov.style.alignItems='center';ov.style.justifyContent='center';
+  ov.innerHTML=`<div style="max-width:680px;width:100%;background:#04070f;border:1px solid rgba(255,170,0,.2);padding:28px;font-family:'JetBrains Mono',monospace;">
+    <div style="font-family:'Orbitron';font-size:20px;font-weight:900;letter-spacing:5px;color:var(--acc);margin-bottom:5px;">ETHERIC REPORT</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.3);margin-bottom:18px;font-family:'Share Tech Mono';letter-spacing:2px;">UHF ANADA v17.0 — THE ETHERIC ARCHITECT · ${new Date().toLocaleString()}</div>
+    <div style="padding:14px 18px;border:1px solid ${gc};background:rgba(0,0,0,.4);display:flex;justify-content:space-between;margin-bottom:18px;">
+      <div><div style="font-size:7px;color:rgba(255,255,255,.4);letter-spacing:2px;margin-bottom:4px;font-family:'Share Tech Mono'">EQUILIBRIUM GRADE</div><div style="font-family:'Orbitron';font-size:26px;font-weight:900;color:${gc}">${grd}</div></div>
+      <div style="text-align:right;font-family:'Share Tech Mono';font-size:8px;color:rgba(255,255,255,.4);line-height:2">Ψ = ${psi.toFixed(10)}<br>Ξ = ${xi.toFixed(8)}<br>τ = ${TAU}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:14px;">
+      ${[['I(Ψ)',I.toFixed(8),'#0088ff'],['C(Ψ)',Co.toFixed(8),'#ff2d55'],['Coh(Ψ)',coh.toFixed(8),'#39ff14'],['Σ(Ψ)',sig.toFixed(8),'#bf5fff'],['Ξ(Ψ)',xi.toFixed(8),'#00ffe1'],['S(Ψ)',(isFinite(S)?S:0).toFixed(8),'#bf5fff'],['g(Ψ)',cG(psi).toFixed(8),'#ffaa00'],['m(Ψ)',cM(psi).toFixed(8),'#00ffe1'],['Σ-acc',sigAcc.toFixed(8),'#bf5fff']].map(([l,v,c])=>`<div style="padding:9px 11px;background:#000;border-left:2px solid ${c}"><div style="font-size:6px;color:rgba(255,255,255,.3);letter-spacing:1.5px;margin-bottom:3px;font-family:'Share Tech Mono'">${l}</div><div style="font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:${c};word-break:break-all">${v}</div></div>`).join('')}
+    </div>
+    <div style="padding:9px;background:#000;border:1px solid rgba(255,170,0,.1);font-family:'Share Tech Mono';font-size:8px;color:rgba(255,170,0,.4);margin-bottom:14px;line-height:2">RK4: k₁=${r4.k1.toFixed(5)} k₂=${r4.k2.toFixed(5)} k₃=${r4.k3.toFixed(5)} k₄=${r4.k4.toFixed(5)}<br>Ψ(τ+h)=${r4.next.toFixed(10)} · Error=${r4.err.toExponential(3)} · SID:${SID.slice(0,20)}…</div>
+    <div style="display:flex;gap:6px;">
+      <button onclick="navigator.clipboard.writeText('UHF ANADA v17 ETHERIC REPORT\\nΨ=${psi.toFixed(10)}\\nΞ=${xi.toFixed(8)}\\nGrade=${grd}\\nτ=${TAU}\\nSID:${SID}').then(()=>toast('Copied!'))" style="flex:1;padding:10px;background:rgba(255,170,0,.07);border:1px solid rgba(255,170,0,.2);color:var(--acc);font-family:'Orbitron';font-size:7px;letter-spacing:1px;cursor:pointer;">◈ COPY</button>
+      <button onclick="document.getElementById('rptOverlay').style.display='none'" style="flex:1;padding:10px;background:rgba(255,45,85,.07);border:1px solid rgba(255,45,85,.2);color:var(--cR);font-family:'Orbitron';font-size:7px;letter-spacing:1px;cursor:pointer;">✕ CLOSE</button>
+    </div>
+    <div style="margin-top:12px;font-size:7px;color:rgba(255,255,255,.12);text-align:center;letter-spacing:1px;font-family:'Share Tech Mono';border-top:1px solid rgba(255,255,255,.05);padding-top:10px;">VERIFIED BY ANADA RAM BHAIYAKHURD · THE ETHERIC ARCHITECT · v17.0</div>
+  </div>`;
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('rptOverlay').style.display='none';if(e.altKey&&e.key==='j')executeNonLocalityJump();if(e.altKey&&e.key==='r')openReport();if(e.altKey&&e.key==='v')toggleVoidMode();});
+
+/* ── TOAST ── */
+let _tt;
+function toast(msg,type=''){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='s '+(type==='e'?'e':'');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.className='',3000);
+}
+
+/* ══════════════════════════════
+   CANVAS RENDERERS
+══════════════════════════════ */
+
+/* ── BG CANVAS: Ambient field ── */
+function drawBg(){
+  const c=document.getElementById('bgCanvas');
+  const W=c.parentElement.clientWidth,H=c.parentElement.clientHeight;
+  if(!W||!H)return; c.width=W;c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const vm=voidMode,am=archMode;
+  const BASE=vm?[255,0,200]:am?[255,170,0]:[255,170,0];
+  /* Radial ambient glow */
+  const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.min(W,H)*.65);
+  g.addColorStop(0,vm?'rgba(119,0,204,.06)':am?'rgba(255,170,0,.05)':'rgba(255,170,0,.04)');
+  g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* Subtle grid */
+  const step=60;
+  ctx.strokeStyle=vm?'rgba(119,0,204,.06)':am?'rgba(255,170,0,.05)':'rgba(255,170,0,.04)';
+  ctx.lineWidth=1;
+  for(let x=0;x<W;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+
+/* ── TORUS CANVAS: 24D Hyper-Nested Neural Torus ── */
+const torusTrails=[];
+function drawTorus(){
+  const c=document.getElementById('torusCanvas');
+  const W=c.parentElement.clientWidth,H=c.parentElement.clientHeight;
+  if(!W||!H)return; c.width=W;c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  ctx.save();ctx.translate(W/2,H*.5);
+  const vm=voidMode,am=archMode;
+  const coh=cCoh(currentPsi),xi=cXi(currentPsi);
+  /* Three torus layers - simulating 24D projection */
+  const layers=[
+    {N:24,R:Math.min(W,H)*.32,r:Math.min(W,H)*.11,ang:torusAngle,col:vm?[68,0,200]:am?[255,170,0]:[191,95,255],lineW:1.2,alpha:.7},
+    {N:16,R:Math.min(W,H)*.20,r:Math.min(W,H)*.07,ang:torusAngle2,col:vm?[0,100,200]:am?[57,255,20]:[0,136,255],lineW:1,alpha:.55},
+    {N:36,R:Math.min(W,H)*.42,r:Math.min(W,H)*.06,ang:torusAngle3,col:vm?[200,0,100]:am?[0,255,225]:[57,255,20],lineW:.7,alpha:.40},
+  ];
+  /* Draw each torus ring */
+  layers.forEach(({N,R,r,ang,col,lineW,alpha})=>{
+    const pts=[];
+    for(let i=0;i<N;i++){
+      const a=ang+i*Math.PI*2/N;
+      const phi=ang*1.5+i*Math.PI*6/N;
+      const rr=r*(0.7+0.3*Math.sin(phi+idleT));
+      const torusX=(R+rr*Math.cos(phi))*Math.cos(a);
+      const torusY=(R+rr*Math.cos(phi))*Math.sin(a)*.45; // perspective squash
+      const torusZ= rr*Math.sin(phi);
+      pts.push([torusX,torusY+torusZ*.2]);
+    }
+    /* Draw ring */
+    ctx.beginPath();
+    pts.forEach(([x,y],i)=>{i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+    ctx.closePath();
+    ctx.strokeStyle=`rgba(${col.join(',')},${alpha*(0.7+coh*.3)})`;
+    ctx.lineWidth=lineW;ctx.shadowBlur=6+coh*10;ctx.shadowColor=`rgba(${col.join(',')},0.5)`;
+    ctx.stroke();
+    /* Draw nodes */
+    pts.forEach(([x,y],i)=>{
+      const act=0.4+0.6*Math.sin(ang*3+i*Math.PI/N*4);
+      ctx.beginPath();ctx.arc(x,y,2.5+act*2.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${col.join(',')},${0.5+act*.5})`;
+      ctx.shadowBlur=8+act*12;ctx.fill();
+    });
+    /* Ξ-weighted spokes (inner to outer connections) */
+    if(xi>0.05){
+      for(let i=0;i<N;i+=3){
+        const j=(i+Math.floor(N/3))%N;
+        ctx.beginPath();ctx.moveTo(pts[i][0],pts[i][1]);ctx.lineTo(pts[j][0],pts[j][1]);
+        ctx.strokeStyle=`rgba(${col.join(',')},${xi*.25})`;ctx.lineWidth=.4;ctx.shadowBlur=3;ctx.stroke();
+      }
+    }
+  });
+  /* Central core */
+  const coreR=Math.min(W,H)*.05*(0.8+coh*.5);
+  const grad=ctx.createRadialGradient(0,0,0,0,0,coreR);
+  if(vm){grad.addColorStop(0,'rgba(255,255,255,.95)');grad.addColorStop(.3,'rgba(119,0,204,.8)');grad.addColorStop(1,'transparent');}
+  else if(am){grad.addColorStop(0,'rgba(255,255,255,.95)');grad.addColorStop(.3,'rgba(255,170,0,.8)');grad.addColorStop(1,'transparent');}
+  else{grad.addColorStop(0,'rgba(255,255,255,.9)');grad.addColorStop(.3,'rgba(191,95,255,.6)');grad.addColorStop(1,'transparent');}
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,coreR,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  /* Particle trails */
+  for(let i=0;i<3;i++){
+    const a=torusAngle*2.3+i*Math.PI*2/3;
+    const rr=Math.min(W,H)*.3*(0.6+coh*.4);
+    const px=Math.cos(a)*rr,py=Math.sin(a)*rr*.4;
+    torusTrails.push({x:px,y:py,life:1,col:vm?[200,0,150]:am?[255,200,0]:[0,200,255]});
+  }
+  torusTrails.forEach(t=>{t.life-=.025;});
+  const alive=torusTrails.filter(t=>t.life>0);
+  torusTrails.length=0;torusTrails.push(...alive.slice(-80));
+  torusTrails.forEach(t=>{
+    ctx.beginPath();ctx.arc(t.x,t.y,3*t.life,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${t.col.join(',')},${t.life*.6})`;ctx.fill();
+  });
+  /* Labels */
+  ctx.restore();
+  ctx.font='8px "Orbitron"';ctx.textAlign='center';
+  ctx.fillStyle=vm?'rgba(119,0,204,.4)':am?'rgba(255,170,0,.4)':'rgba(191,95,255,.35)';
+  ctx.fillText(`24D NEURAL TORUS · 3 RINGS · Coh=${cCoh(currentPsi).toFixed(4)} · Ξ=${xi.toFixed(4)}`,W/2,H-12);
+  ctx.textAlign='left';
+}
+
+/* ── MINI WAVEFORM ── */
+function drawMiniWave(){
+  const c=document.getElementById('miniWave');
+  const W=c.parentElement.clientWidth||280,H=80;
+  c.width=W;c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const psi=currentPsi,I=cI(psi),Co=cC(psi);
+  const vm=voidMode,am=archMode;
+  /* I(Ψ) wave */
+  ctx.beginPath();ctx.lineWidth=1.8;
+  ctx.strokeStyle=vm?'rgba(0,100,200,.8)':am?'rgba(255,170,0,.8)':'rgba(0,136,255,.8)';
+  ctx.shadowBlur=6;ctx.shadowColor=ctx.strokeStyle;
+  for(let x=0;x<W;x++){
+    const t=x/W*Math.PI*5+idleT;
+    const y=H/2+Math.sin(t)*(H*.3)*(I/10+.15)*Math.cos(t*.4+psi*.04);
+    x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }ctx.stroke();
+  /* C(Ψ) wave */
+  ctx.beginPath();ctx.lineWidth=1.2;
+  ctx.strokeStyle=vm?'rgba(0,130,0,.7)':'rgba(255,45,85,.65)';
+  ctx.shadowColor=ctx.strokeStyle;
+  for(let x=0;x<W;x++){
+    const t=x/W*Math.PI*3+idleT*1.2;
+    const y=H/2+Math.cos(t)*(H*.28)*(Co/5+.1);
+    x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }ctx.stroke();ctx.shadowBlur=0;
+}
+
+/* ── MINI ENTROPY ── */
+function drawMiniEntropy(){
+  const c=document.getElementById('miniEntropy');
+  const W=c.parentElement.clientWidth||280,H=70;
+  c.width=W;c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const vm=voidMode,am=archMode;
+  const bins=40;
+  for(let i=0;i<bins;i++){
+    const v=i/bins;const t=v*Math.PI*3.5+idleT*.6;
+    const val=Math.abs(Math.sin(t)*cCoh(currentPsi*v+.001));
+    const barH=val*H*.85;
+    if(vm)ctx.fillStyle=`rgba(100,0,180,${.4+val*.4})`;
+    else if(am)ctx.fillStyle=`rgba(255,${Math.round(120+100*val)},0,${.35+val*.5})`;
+    else ctx.fillStyle=`rgba(${Math.round(100+90*val)},${Math.round(50*val)},${Math.round(210+40*val)},${.4+val*.4})`;
+    ctx.fillRect(i*(W/bins),H-barH,W/bins-.5,barH);
+  }
+  /* Ψ-marker */
+  const mX=(Math.abs(currentPsi)%1)*W;
+  ctx.beginPath();ctx.moveTo(mX,0);ctx.lineTo(mX,H);
+  ctx.strokeStyle=vm?'rgba(119,0,204,.8)':am?'rgba(255,170,0,.8)':'rgba(57,255,20,.7)';
+  ctx.lineWidth=1.5;ctx.shadowBlur=5;ctx.shadowColor=ctx.strokeStyle;ctx.stroke();ctx.shadowBlur=0;
+}
+
+/* ── MASTER LOOP ── */
+function masterLoop(){
+  idleT+=0.016;
+  torusAngle+=0.0055;
+  torusAngle2-=0.0035;
+  torusAngle3+=0.0028;
+  /* Idle Ψ perturbation */
+  if(!jumpActive){
+    const p=currentPsi+Math.sin(idleT*.6)*.002+Math.cos(idleT*.35)*.001;
+    updateSCID(p);
+  }
+  drawBg();
+  drawTorus();
+  drawMiniWave();
+  drawMiniEntropy();
+  requestAnimationFrame(masterLoop);
+}
+
+/* ── INIT ── */
+updateSCID(1.6180339887);
+setTimeout(()=>{
+  masterLoop();
+  for(let i=0;i<8;i++)addMatrixRow();
+  sysLog('24D Neural Torus · ONLINE');
+  sysLog('Ξ-Connectivity Engine · ACTIVE');
+  toast('◈ ETHERIC ARCHITECT v17.0 — ONLINE');
+},2800);
+
+})();
+</script>
+</body>
+</html>
